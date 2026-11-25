@@ -8,7 +8,7 @@ external_id,submitted_on,channel,rating,comment
 
 | Columna        | Regla                                                                   |
 | -------------- | ----------------------------------------------------------------------- |
-| `external_id`  | Identificador obligatorio asignado por el sistema de origen.            |
+| `external_id` | Identificador obligatorio del sistema de origen, de hasta 200 caracteres. |
 | `submitted_on` | Fecha válida y obligatoria en formato `YYYY-MM-DD`.                     |
 | `channel`      | Canal obligatorio. Valores permitidos: `web`, `email`, `phone`.         |
 | `rating`       | Entero de 1 a 5. Puede quedar vacío.                                    |
