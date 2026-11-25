@@ -38,6 +38,24 @@ de la API. La emisión de tokens y el alta de usuarios todavía requieren
 preparación local. Las pruebas de integración preparan sus propios
 usuarios, membresías y tokens ficticios.
 
+## Demo de importación por organización
+
+Con PostgreSQL iniciado, las migraciones aplicadas y las dependencias
+de desarrollo instaladas, ejecuta desde la raíz:
+
+```powershell
+Get-Content -Raw -LiteralPath data/synthetic/demo_seed.sql |
+    docker compose exec -T db psql -U feedback_dev -d feedback_intelligence -v ON_ERROR_STOP=1
+$env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
+.\.venv\Scripts\python.exe scripts/demo_import.py
+Remove-Item Env:PYTHONPATH
+```
+
+La demo usa `TestClient` y un token temporal. La organización B devuelve
+HTTP 403 porque el analista solo tiene acceso a A. En A, la API devuelve
+HTTP 201 y la segunda importación informa 0 filas aceptadas, 1 rechazada
+y 2 duplicadas. Cada solicitud aceptada registra un lote local.
+
 ## Pruebas
 
 ```powershell
