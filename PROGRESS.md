@@ -9,7 +9,8 @@
 - Demo local de importación con dos organizaciones ficticias, verificación de permisos y control de duplicados.
 - Primera evaluación local del clasificador de temas con 12 comentarios sintéticos y F1 macro de 0,33.
 - Evaluación local de tema y sentimiento con 18 comentarios sintéticos y F1 macro de 0,45 y 0,29, respectivamente
+- Persistencia de predicciones por organización, tipo y versión del modelo. Suite completa con PostgreSQL: 13 pruebas aprobadas.
 
 ## Próximo bloque
 
-Definir cómo guardar las predicciones, la versión del modelo y el estado de revisión de cada etiqueta.
+Conectar los clasificadores con el servicio de guardado y definir cuándo una predicción queda pendiente de revisión.
