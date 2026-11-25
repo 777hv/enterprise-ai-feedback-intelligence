@@ -55,6 +55,29 @@ local, las pruebas y el despliegue del MVP.
 - `AnalysisRun` registra la consulta, el resultado y las fuentes citadas
   para poder revisar cómo se obtuvo la respuesta.
 
+### Persistencia de predicciones
+
+La tabla `feedback_classifications` guarda una fila por comentario,
+tipo de clasificación y versión del modelo. Así, el tema y el
+sentimiento pueden quedar pendientes de revisión de forma independiente.
+
+| Campo | Propósito |
+| --- | --- |
+| `feedback_id` | Identifica el comentario mediante una clave foránea a `feedback.id`. |
+| `classification_type` | Indica si la fila corresponde a `topic` o `sentiment`. |
+| `predicted_label` | Guarda la etiqueta propuesta por el modelo. |
+| `confidence` | Guarda la puntuación del modelo entre 0 y 1. |
+| `review_status` | Indica `accepted` o `pending_review` según el umbral del clasificador. |
+| `model_version` | Identifica la versión del modelo que produjo la predicción. |
+| `created_at` | Registra cuándo se guardó la predicción. |
+
+La combinación de `feedback_id`, `classification_type` y `model_version`
+es única. Esto evita duplicados al repetir una clasificación con la misma
+versión y permite conservar resultados de versiones anteriores.
+
+La organización se obtiene a través de `feedback`. Las consultas se
+filtran por `feedback.organization_id`.
+
 ### Reglas de integridad
 
 - Una membresía es única por usuario y organización.
