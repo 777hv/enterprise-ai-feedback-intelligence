@@ -1,0 +1,19 @@
+comment,topic,sentiment
+"El pedido llegó antes de lo previsto y en perfecto estado.",delivery,positive
+"Me gustó que el mensajero avisara antes de llegar.",delivery,positive
+"¿Dónde puedo consultar el estado del envío?",delivery,neutral
+"La entrega está programada para el jueves por la tarde.",delivery,neutral
+"Me molestó que el pedido llegara cuatro días tarde.",delivery,negative
+"La caja llegó abierta y faltaba un artículo.",delivery,negative
+"La asesora resolvió mi duda en el primer contacto.",support,positive
+"Agradezco que el equipo me explicara cada paso con paciencia.",support,positive
+"¿Cuál es el horario de atención por teléfono?",support,neutral
+"Mi solicitud de soporte tiene el número 402.",support,neutral
+"El agente me dejó esperando y cerró el chat sin responder.",support,negative
+"Es frustrante repetir el mismo problema cada vez que llamo.",support,negative
+"La batería dura todo el día y eso me encanta.",product,positive
+"El teclado es cómodo y responde muy bien.",product,positive
+"¿Este modelo admite tarjetas de memoria?",product,neutral
+"La pantalla de este modelo mide seis pulgadas.",product,neutral
+"El altavoz distorsiona incluso con el volumen bajo.",product,negative
+"El cierre se atascó al segundo día de uso.",product,negative

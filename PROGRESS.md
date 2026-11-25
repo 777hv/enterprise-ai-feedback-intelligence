@@ -8,7 +8,8 @@
 - Última verificación del bloque de importación: 12 pruebas aprobadas.
 - Demo local de importación con dos organizaciones ficticias, verificación de permisos y control de duplicados.
 - Primera evaluación local del clasificador de temas con 12 comentarios sintéticos y F1 macro de 0,33.
+- Evaluación local de tema y sentimiento con 18 comentarios sintéticos y F1 macro de 0,45 y 0,29, respectivamente
 
 ## Próximo bloque
 
-Preparar ejemplos sintéticos de sentimiento y ampliar los ejemplos por tema.
+Definir cómo guardar las predicciones, la versión del modelo y el estado de revisión de cada etiqueta.
