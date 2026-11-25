@@ -27,3 +27,19 @@ para identificar qué problemas se volvieron más frecuentes.
   comentarios y el cambio entre periodos en puntos porcentuales.
 - Si un periodo no tiene comentarios, el dashboard indica que no hay
   datos y omite el cálculo del cambio.
+
+
+## RF-03 · Clasificar comentarios por sentimiento y tema
+
+Como analista de experiencia del cliente, quiero agrupar los comentarios
+por tema y sentimiento para identificar problemas recurrentes.
+
+### Criterios de aceptación
+
+- Cada comentario recibe un tema principal y un sentimiento
+  (positivo, neutro o negativo).
+- Si el modelo no alcanza el umbral de confianza para una etiqueta,
+  la aplicación marca esa etiqueta como «pendiente de revisión».
+- Cada clasificación conserva la versión del modelo que la produjo.
+- El dashboard incluye los comentarios con tema pendiente en el total
+  del periodo y los muestra en una categoría aparte.
