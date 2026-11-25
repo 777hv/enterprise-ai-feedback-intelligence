@@ -65,3 +65,41 @@ Desde la raíz del repositorio, ejecuta:
 El script evalúa dos clasificadores por separado mediante validación
 cruzada estratificada de cuatro rondas. Con 18 comentarios sintéticos,
 el F1 macro fue 0,45 para tema y 0,29 para sentimiento.
+
+## Umbral de revisión
+
+Cada clasificador devuelve una etiqueta y una puntuación entre 0 y 1.
+Usaremos 0,60 como umbral provisional para la demo local.
+
+- Si la puntuación es mayor o igual a 0,60, guarda `accepted`.
+- Si la puntuación es menor a 0,60, guarda `pending_review`.
+
+Aplica la regla por separado a tema y sentimiento. Si el tema obtiene
+0,72 y el sentimiento obtiene 0,48, el tema queda `accepted` y el
+sentimiento queda `pending_review`.
+
+El umbral se ajustará con un conjunto de evaluación más amplio.
+
+## Demo de guardado local
+
+Ejecuta desde la raíz del repositorio, con las dependencias de desarrollo
+instaladas, PostgreSQL iniciado y las migraciones aplicadas. Ejecuta primero
+la demo de importación del README para cargar comentarios en `Feedback Demo A`.
+
+Obtén el ID de la organización y el de un comentario:
+
+```powershell
+docker compose exec -T db psql -U feedback_dev -d feedback_intelligence -c "SELECT f.organization_id, f.id AS feedback_id FROM feedback f JOIN organizations o ON o.id = f.organization_id WHERE o.name = 'Feedback Demo A' ORDER BY f.id LIMIT 1;"
+```
+
+Sustituye `ID_ORG` e `ID_COMENTARIO` por los números de la consulta:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
+.\.venv\Scripts\python.exe scripts/demo_classification.py ID_ORG ID_COMENTARIO
+Remove-Item Env:PYTHONPATH
+```
+
+Si el comentario aún no tiene predicciones de `synthetic-v1`, la primera
+ejecución muestra `New predictions: 2`. Al repetir el comando con los
+mismos IDs, muestra `New predictions: 0`.

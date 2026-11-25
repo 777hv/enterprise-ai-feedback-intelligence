@@ -41,9 +41,11 @@ def test_save_classification_respects_scope_and_prevents_duplicates() -> None:
         ).scalar_one()
         assert feedback_id is not None
 
-        topic = ClassificationPrediction("topic", "delivery", 0.8, "accepted", "test-v1")
-        sentiment = ClassificationPrediction(
-            "sentiment", "negative", 0.4, "pending_review", "test-v1"
+        topic = ClassificationPrediction.from_model_score(
+            "topic", "delivery", 0.60, "test-v1"
+        )
+        sentiment = ClassificationPrediction.from_model_score(
+            "sentiment", "negative", 0.59, "test-v1"
         )
 
         assert not save_classification(connection, other_id, feedback_id, topic)

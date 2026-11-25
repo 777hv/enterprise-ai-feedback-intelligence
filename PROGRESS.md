@@ -10,7 +10,9 @@
 - Primera evaluación local del clasificador de temas con 12 comentarios sintéticos y F1 macro de 0,33.
 - Evaluación local de tema y sentimiento con 18 comentarios sintéticos y F1 macro de 0,45 y 0,29, respectivamente
 - Persistencia de predicciones por organización, tipo y versión del modelo. Suite completa con PostgreSQL: 13 pruebas aprobadas.
+- Demo local de clasificación con guardado de tema y sentimiento, versión del modelo y umbral de revisión de 0,60.
+
 
 ## Próximo bloque
 
-Conectar los clasificadores con el servicio de guardado y definir cuándo una predicción queda pendiente de revisión.
+Definir los indicadores del dashboard por organización y periodo, incluidos los comentarios pendientes de revisión.
