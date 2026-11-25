@@ -55,7 +55,7 @@ local, las pruebas y el despliegue del MVP.
 - `AnalysisRun` registra la consulta, el resultado y las fuentes citadas
   para poder revisar cómo se obtuvo la respuesta.
 
-  ### Reglas de integridad
+### Reglas de integridad
 
 - Una membresía es única por usuario y organización.
 - Un comentario es único por organización, origen e identificador externo.
