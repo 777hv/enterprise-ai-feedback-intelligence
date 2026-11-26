@@ -1,0 +1,59 @@
+.dashboard {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.periods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.periods fieldset {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #b9c6d5;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.periods label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.periods input {
+  padding: 0.5rem;
+}
+
+.results-table {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.results-table table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.results-table caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #dbe3ed;
+  text-align: left;
+}
+
+.results-table thead {
+  background: #e8eff7;
+}

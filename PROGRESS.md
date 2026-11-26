@@ -12,8 +12,9 @@
 - Persistencia de predicciones por organización, tipo y versión del modelo. Suite completa con PostgreSQL: 13 pruebas aprobadas.
 - Demo local de clasificación con guardado de tema y sentimiento, versión del modelo y umbral de revisión de 0,60.
 - API del dashboard con comparación de periodos, métricas por tema y acceso por organización. Suite con PostgreSQL: 17 pruebas aprobadas.
+- Interfaz del dashboard conectada a FastAPI, con comparación por tema y verificación local de la consulta autenticada.
 
 
 ## Próximo bloque
 
-Construir la interfaz del dashboard y conectarla con la API de comparación.
+Diseñar la consulta de comentarios con citas verificables.

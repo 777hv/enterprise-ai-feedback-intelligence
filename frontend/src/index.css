@@ -1,0 +1,13 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #182536;
+  background: #f3f6fa;
+}
+
+body {
+  margin: 0;
+}
+
+input {
+  font: inherit;
+}
