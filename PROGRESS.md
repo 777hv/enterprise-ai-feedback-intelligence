@@ -13,7 +13,7 @@
 - Demo local de clasificación con guardado de tema y sentimiento, versión del modelo y umbral de revisión de 0,60.
 - API del dashboard con comparación de periodos, métricas por tema y acceso por organización. Suite con PostgreSQL: 17 pruebas aprobadas.
 - Interfaz del dashboard conectada a FastAPI, con comparación por tema y verificación local de la consulta autenticada.
-
+- Conjunto de clasificación ampliado a 72 comentarios (`synthetic-v2`): F1 macro de 0,67 para tema y 0,46 para sentimiento.
 
 ## Próximo bloque
 

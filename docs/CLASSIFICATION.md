@@ -63,8 +63,18 @@ Desde la raíz del repositorio, ejecuta:
 ```
 
 El script evalúa dos clasificadores por separado mediante validación
-cruzada estratificada de cuatro rondas. Con 18 comentarios sintéticos,
-el F1 macro fue 0,45 para tema y 0,29 para sentimiento.
+cruzada estratificada de cuatro rondas.
+
+| Versión | Comentarios | F1 macro tema | F1 macro sentimiento |
+| --- | --- | --- | --- |
+| `synthetic-v1` | 18 | 0,45 | 0,29 |
+| `synthetic-v2` | 72 | 0,67 | 0,46 |
+
+`synthetic-v2` tiene 8 comentarios por cada combinación de tema y
+sentimiento. Incluye casos difíciles a propósito: sarcasmo, opiniones
+mixtas, faltas de ortografía y un intento de inyección de instrucciones.
+El sentimiento sigue bajo porque TF-IDF cuenta palabras y no detecta
+sarcasmo; esos casos servirán para comparar con un modelo de lenguaje.
 
 ## Umbral de revisión
 
@@ -100,6 +110,6 @@ $env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
 Remove-Item Env:PYTHONPATH
 ```
 
-Si el comentario aún no tiene predicciones de `synthetic-v1`, la primera
+Si el comentario aún no tiene predicciones de `synthetic-v2`, la primera
 ejecución muestra `New predictions: 2`. Al repetir el comando con los
 mismos IDs, muestra `New predictions: 0`.

@@ -12,7 +12,7 @@ from feedback_intelligence.classification_service import save_classification
 from feedback_intelligence.database import get_engine
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data/synthetic/classification_samples.csv"
-MODEL_VERSION = "synthetic-v1"
+MODEL_VERSION = "synthetic-v2"
 
 
 def main() -> None:

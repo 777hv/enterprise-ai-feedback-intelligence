@@ -32,7 +32,7 @@ export async function fetchDashboard(
 ): Promise<DashboardComparison> {
   const params = new URLSearchParams({
     ...dates,
-    model_version: "synthetic-v1",
+    model_version: "synthetic-v2",
   });
 
   const response = await fetch(
