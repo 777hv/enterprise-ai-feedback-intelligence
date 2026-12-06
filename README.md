@@ -10,8 +10,10 @@ datos ficticios.
 La API permite importar CSV con un token firmado y rol de analista en
 la organización solicitada. PostgreSQL guarda los lotes y evita duplicados
 por organización, origen e identificador externo. La respuesta informa
-los conteos y las filas rechazadas. El dashboard, la clasificación y
-las respuestas con citas están en la [hoja de ruta](ROADMAP.md).
+los conteos y las filas rechazadas. Los comentarios se clasifican por
+tema y sentimiento, el dashboard compara dos periodos y la consulta
+devuelve citas que abren el comentario original. Los pasos siguientes
+están en la [hoja de ruta](ROADMAP.md).
 
 ## Arranque local en PowerShell
 
@@ -81,4 +83,5 @@ Remove-Item Env:RUN_POSTGRES_TESTS
 | `data/synthetic/` | Datos ficticios de demostración. |
 
 [Arquitectura](ARCHITECTURE.md) · [Requisitos](REQUIREMENTS.md) ·
-[Contrato CSV](docs/CSV_IMPORT.md) · [Hoja de ruta](ROADMAP.md)
+[Contrato CSV](docs/CSV_IMPORT.md) · [Consulta con citas](docs/QUERY.md) ·
+[Hoja de ruta](ROADMAP.md)

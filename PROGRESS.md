@@ -14,7 +14,8 @@
 - API del dashboard con comparación de periodos, métricas por tema y acceso por organización. Suite con PostgreSQL: 17 pruebas aprobadas.
 - Interfaz del dashboard conectada a FastAPI, con comparación por tema y verificación local de la consulta autenticada.
 - Conjunto de clasificación ampliado a 72 comentarios (`synthetic-v2`): F1 macro de 0,67 para tema y 0,46 para sentimiento.
+- Consulta con citas verificables por organización, apertura de la fuente y aviso de evidencia insuficiente. Suite con PostgreSQL: 18 pruebas aprobadas.
 
 ## Próximo bloque
 
-Diseñar la consulta de comentarios con citas verificables.
+Mostrar la consulta con citas en la interfaz.
