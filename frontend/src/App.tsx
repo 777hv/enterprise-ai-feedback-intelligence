@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { fetchDashboard, type DashboardComparison } from "./dashboardApi";
+import { QueryPanel } from "./QueryPanel";
 import "./App.css";
 
 const topicLabels = {
@@ -25,6 +26,9 @@ function App() {
   );
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Shared by the dashboard and the query panel, so the analyst signs in once.
+  const [organizationId, setOrganizationId] = useState("");
+  const [token, setToken] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +43,11 @@ function App() {
     setError("");
     setComparison(null);
 
+    if (!organizationId || !token.trim()) {
+      setError("Ingresa el ID de organización y el token de acceso.");
+      return;
+    }
+
     if (
       dates.first_start > dates.first_end ||
       dates.second_start > dates.second_end
@@ -50,8 +59,8 @@ function App() {
     setLoading(true);
     try {
       const result = await fetchDashboard(
-        Number(data.get("organization_id")),
-        String(data.get("token")).trim(),
+        Number(organizationId),
+        token.trim(),
         dates,
       );
       setComparison(result);
@@ -72,25 +81,30 @@ function App() {
         <h1>Comparación de periodos</h1>
       </header>
 
-      <form onSubmit={handleSubmit}>
-        <fieldset>
-          <legend>Acceso a la demo</legend>
-          <label>
-            ID de organización
-            <input
-              name="organization_id"
-              type="number"
-              min={1}
-              max={2147483647}
-              required
-            />
-          </label>
-          <label>
-            Token de acceso
-            <input name="token" type="password" autoComplete="off" required />
-          </label>
-        </fieldset>
+      <fieldset className="access">
+        <legend>Acceso a la demo</legend>
+        <label>
+          ID de organización
+          <input
+            type="number"
+            min={1}
+            max={2147483647}
+            value={organizationId}
+            onChange={(event) => setOrganizationId(event.target.value)}
+          />
+        </label>
+        <label>
+          Token de acceso
+          <input
+            type="password"
+            autoComplete="off"
+            value={token}
+            onChange={(event) => setToken(event.target.value)}
+          />
+        </label>
+      </fieldset>
 
+      <form onSubmit={handleSubmit}>
         <section aria-label="Periodos de comparación" className="periods">
           <fieldset>
             <legend>Primer periodo</legend>
@@ -175,6 +189,8 @@ function App() {
           </div>
         </section>
       )}
+
+      <QueryPanel organizationId={Number(organizationId)} token={token.trim()} />
     </main>
   );
 }

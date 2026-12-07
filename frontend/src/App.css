@@ -4,6 +4,49 @@
   padding: 2rem 1rem;
 }
 
+.access,
+.query form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.access label,
+.query label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.query {
+  margin-top: 2rem;
+}
+
+.query input[type="search"] {
+  min-width: min(100%, 24rem);
+  padding: 0.5rem;
+}
+
+.citations li {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #b9c6d5;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.citations blockquote {
+  margin: 0 0 0.5rem;
+  font-style: italic;
+}
+
+.no-evidence {
+  padding: 1rem;
+  border-left: 4px solid #b26b00;
+  background: #fff6e5;
+}
+
 .periods {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));

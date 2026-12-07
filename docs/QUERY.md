@@ -35,6 +35,14 @@ fuentes.
 }
 ```
 
+## Interfaz
+
+La pantalla del frontend comparte el ID de organización y el token entre
+el dashboard y la consulta. Cada cita tiene un botón «Ver fuente» que
+pide el comentario original con el mismo token y lo muestra junto a la
+cita. Un enlace normal no serviría, porque el navegador no enviaría el
+token y la API respondería 401.
+
 ## Límites actuales
 
 - Busca por palabras, no por significado: «demora» no encuentra «tardó».
