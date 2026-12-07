@@ -33,10 +33,12 @@ elogia el producto pero se queja de la demora, asigna `delivery`.
 Desde la raíz del repositorio, con las dependencias de desarrollo instaladas:
 
 ```powershell
+$env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
 .\.venv\Scripts\python.exe scripts/evaluate_topics.py
 ```
 
-Con 12 comentarios sintéticos, el F1 macro fue 0,33.
+Con 12 comentarios sintéticos y el modelo original (TF-IDF de palabras),
+el F1 macro fue 0,33.
 El F1 por tema fue 0,25 para `delivery`, 0,25 para `product`
 y 0,50 para `support`.
 
@@ -59,27 +61,51 @@ déjalo para revisión humana.
 Desde la raíz del repositorio, ejecuta:
 
 ```powershell
+$env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
 .\.venv\Scripts\python.exe scripts/evaluate_topics.py --combined
+.\.venv\Scripts\python.exe scripts/calibrate_threshold.py
+Remove-Item Env:PYTHONPATH
 ```
 
 El script evalúa dos clasificadores por separado mediante validación
-cruzada estratificada de cuatro rondas.
+cruzada estratificada de cuatro rondas. El modelo está definido en
+`build_model()` de `src/feedback_intelligence/classification_model.py`.
 
-| Versión | Comentarios | F1 macro tema | F1 macro sentimiento |
-| --- | --- | --- | --- |
-| `synthetic-v1` | 18 | 0,45 | 0,29 |
-| `synthetic-v2` | 72 | 0,67 | 0,46 |
+| Versión | Comentarios | Modelo | F1 macro tema | F1 macro sentimiento |
+| --- | --- | --- | --- | --- |
+| `synthetic-v1` | 18 | TF-IDF de palabras, C=1 | 0,45 | 0,29 |
+| `synthetic-v2` | 72 | TF-IDF de palabras, C=1 | 0,67 | 0,46 |
+| `synthetic-v3` | 72 | TF-IDF de caracteres 2–5, C=10 | 0,76 | 0,49 |
 
-`synthetic-v2` tiene 8 comentarios por cada combinación de tema y
-sentimiento. Incluye casos difíciles a propósito: sarcasmo, opiniones
+`synthetic-v2` y `v3` tienen 8 comentarios por cada combinación de tema y
+sentimiento. Incluyen casos difíciles a propósito: sarcasmo, opiniones
 mixtas, faltas de ortografía y un intento de inyección de instrucciones.
-El sentimiento sigue bajo porque TF-IDF cuenta palabras y no detecta
-sarcasmo; esos casos servirán para comparar con un modelo de lenguaje.
+
+### Por qué cambió el modelo en `synthetic-v3`
+
+Comparamos 12 configuraciones con cinco particiones distintas de la
+validación cruzada, para que una partición favorable no decidiera.
+Promedio de F1 macro:
+
+| Configuración | Tema | Sentimiento |
+| --- | --- | --- |
+| Palabras, C=1 (anterior) | 0,65 | 0,45 |
+| Caracteres 2–5, C=10 (elegida) | 0,72 | 0,53 |
+| Caracteres 2–5, C=100 | 0,73 | 0,52 |
+
+- **N-gramas de caracteres:** comparan fragmentos de palabras, así que
+  «envio» se parece a «envío» y «pesimo» a «pésimo».
+- **C=10:** con C=1 la regularización aplastaba las puntuaciones hacia
+  1/3 y ninguna superaba el umbral de 0,60.
+
+La configuración se eligió con los mismos 72 comentarios con los que se
+evalúa, así que las cifras son optimistas. Un conjunto de prueba separado
+dará la medida real.
 
 ## Umbral de revisión
 
 Cada clasificador devuelve una etiqueta y una puntuación entre 0 y 1.
-Usaremos 0,60 como umbral provisional para la demo local.
+Usamos 0,60 como umbral para la demo local.
 
 - Si la puntuación es mayor o igual a 0,60, guarda `accepted`.
 - Si la puntuación es menor a 0,60, guarda `pending_review`.
@@ -88,7 +114,23 @@ Aplica la regla por separado a tema y sentimiento. Si el tema obtiene
 0,72 y el sentimiento obtiene 0,48, el tema queda `accepted` y el
 sentimiento queda `pending_review`.
 
-El umbral se ajustará con un conjunto de evaluación más amplio.
+### Calibración del umbral
+
+`scripts/calibrate_threshold.py` puntúa cada comentario con un modelo que
+no lo vio al entrenar y mide, para cada umbral, la **cobertura** (qué parte
+se acepta sola) y la **precisión** (qué parte de lo aceptado es correcto).
+
+| Umbral 0,60 | Cobertura | Precisión |
+| --- | --- | --- |
+| Tema, `synthetic-v2` | 0 % | — |
+| Tema, `synthetic-v3` | 36 % | 94 % |
+| Sentimiento, `synthetic-v3` | 20 % | 61 % |
+
+En tema, 0,60 acepta un tercio de los comentarios y acierta en 94 de cada
+100; el resto pasa a revisión humana. En sentimiento ningún umbral supera
+el 67 % de precisión, porque el modelo no reconoce el sarcasmo ni las
+opiniones mixtas. Se mantiene en revisión hasta comparar con un modelo
+de lenguaje.
 
 ## Demo de guardado local
 
@@ -110,6 +152,6 @@ $env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
 Remove-Item Env:PYTHONPATH
 ```
 
-Si el comentario aún no tiene predicciones de `synthetic-v2`, la primera
+Si el comentario aún no tiene predicciones de `synthetic-v3`, la primera
 ejecución muestra `New predictions: 2`. Al repetir el comando con los
 mismos IDs, muestra `New predictions: 0`.

@@ -2,17 +2,14 @@ import argparse
 import csv
 from pathlib import Path
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
 from sqlalchemy import text
 
-from feedback_intelligence.classification_model import predict_classification
+from feedback_intelligence.classification_model import build_model, predict_classification
 from feedback_intelligence.classification_service import save_classification
 from feedback_intelligence.database import get_engine
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data/synthetic/classification_samples.csv"
-MODEL_VERSION = "synthetic-v2"
+MODEL_VERSION = "synthetic-v3"
 
 
 def main() -> None:
@@ -41,7 +38,7 @@ def main() -> None:
     comments = [row["comment"] for row in rows]
     predictions = []
     for target in ("topic", "sentiment"):
-        model = make_pipeline(TfidfVectorizer(), LogisticRegression())
+        model = build_model()
         model.fit(comments, [row[target] for row in rows])
         predictions.append(predict_classification(model, comment, target, MODEL_VERSION))
 

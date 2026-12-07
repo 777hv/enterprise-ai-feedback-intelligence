@@ -16,6 +16,10 @@
 - Conjunto de clasificación ampliado a 72 comentarios (`synthetic-v2`): F1 macro de 0,67 para tema y 0,46 para sentimiento.
 - Consulta con citas verificables por organización, apertura de la fuente y aviso de evidencia insuficiente. Suite con PostgreSQL: 18 pruebas aprobadas.
 
+- Interfaz de consulta con citas, apertura de la fuente con el token y aviso de evidencia insuficiente, verificada contra la API local a través del proxy de Vite.
+
+- Modelo `synthetic-v3` (n-gramas de caracteres, C=10): F1 macro de 0,76 en tema y 0,49 en sentimiento. Con el umbral de 0,60, tema acepta el 36 % con 94 % de precisión. Suite con PostgreSQL: 20 pruebas aprobadas.
+
 ## Próximo bloque
 
-Mostrar la consulta con citas en la interfaz.
+Ensayar la demo completa del objetivo de 30 días: importar, comparar periodos y consultar con citas.

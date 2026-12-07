@@ -2,17 +2,16 @@ import argparse
 import csv
 from pathlib import Path
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
-from sklearn.pipeline import make_pipeline
+
+from feedback_intelligence.classification_model import build_model
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data/synthetic"
 
 
 def evaluate(comments: list[str], labels: list[str], target: str) -> None:
-    model = make_pipeline(TfidfVectorizer(), LogisticRegression())
+    model = build_model()
     folds = StratifiedKFold(n_splits=4, shuffle=True, random_state=42)
     predictions = cross_val_predict(model, comments, labels, cv=folds)
 
