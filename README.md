@@ -1,5 +1,9 @@
 # Enterprise AI Feedback Intelligence
 
+[![CI](https://github.com/777hv/enterprise-ai-feedback-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/777hv/enterprise-ai-feedback-intelligence/actions/workflows/ci.yml)
+
+**Stack:** Python 3.14 · FastAPI · SQLAlchemy + Alembic · PostgreSQL 17 · JWT · React 19 + Vite + TypeScript · Docker Compose · GitHub Actions
+
 Plataforma en desarrollo para que los equipos de experiencia del cliente
 puedan importar comentarios, comparar periodos y verificar hallazgos con
 las fuentes originales. El repositorio incluye un CSV de ejemplo con
