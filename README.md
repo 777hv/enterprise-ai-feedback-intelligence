@@ -62,6 +62,26 @@ HTTP 403 porque el analista solo tiene acceso a A. En A, la API devuelve
 HTTP 201 y la segunda importación informa 0 filas aceptadas, 1 rechazada
 y 2 duplicadas. Cada solicitud aceptada registra un lote local.
 
+## Importación desde la web (scraping)
+
+`scripts/scrape_reviews.py` descarga reseñas públicas de
+[web-scraping.dev](https://web-scraping.dev), un sitio hecho para
+practicar scraping. Lee el JSON-LD (`schema.org/Review`) de cada producto,
+espera 2 segundos entre páginas como pide su `robots.txt` y guarda un CSV
+con el mismo formato que acepta el importador:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path -LiteralPath src).Path
+.\.venv\Scripts\python.exe scripts/scrape_reviews.py --first 1 --last 5
+Remove-Item Env:PYTHONPATH
+```
+
+El archivo queda en `data/scraped/reviews.csv` (ignorado por Git) y se
+importa con `POST /organizations/{organization_id}/imports?source=web-scraping-dev`.
+Cada reseña recibe un `external_id` estable, así que repetir el scraping
+no duplica comentarios. Las reseñas están en inglés y el clasificador se
+entrenó con ejemplos en español.
+
 ## Pruebas
 
 ```powershell
